@@ -75,7 +75,21 @@ Hago lo mismo en **menos de 1 minuto**: leo la tarjeta en Telegram, pulso un bot
 | Tiempo de respuesta | horas o días | segundos (o cuando pulso el botón) |
 | Coste de IA por lead | 0 | céntimos (Claude Haiku + embeddings) |
 
-**Coste de implementación:** unas 25 horas de diseño, construcción y pruebas, más n8n Cloud y los céntimos de IA por lead. **Con 30 leads al mes se recupera en unos 3 meses** (25 h ÷ 9 h ahorradas al mes).
+### Coste de implementación y retorno
+| Partida | Horas (aprox.) |
+|---|---|
+| Diseño del proceso y de las categorías | 3 h |
+| Base de conocimiento (5 documentos) y carga en Supabase | 4 h |
+| Construcción del workflow en n8n | 10 h |
+| System prompt y ajustes | 3 h |
+| Pruebas y corrección de fallos | 5 h |
+| **Total** | **~25 h** |
+
+Costes fijos bajos: Supabase en plan gratuito y n8n Cloud, que ya uso para otros flujos. El coste variable de IA es de céntimos por lead.
+
+**Retorno: con 30 leads al mes (9 h ahorradas), la inversión se recupera en unos 3 meses.** Con 60 leads, en mes y medio. Y a partir de ahí, cada lead nuevo cuesta prácticamente cero horas.
+
+**Por qué escala mejor que hacerlo a mano:** el trabajo manual crece en línea recta (cada lead son otros 20 minutos), mientras que el agente cuesta lo mismo con 10 leads que con 100. Además, el workflow es **reutilizable**: la misma estructura sirve para otros negocios cambiando solo los documentos de la base de conocimiento, así que la segunda implementación costaría una fracción de la primera.
 
 **Ahorro: unas 9 horas al mes con 30 leads.** El coste variable es de céntimos por lead. La suscripción de n8n Cloud se paga con muy pocas horas ahorradas. Y además está el valor que no sale en la tabla: **responder rápido convierte más**, y ningún cliente se pierde en la bandeja de entrada.
 
