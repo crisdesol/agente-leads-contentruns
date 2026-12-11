@@ -75,6 +75,8 @@ Hago lo mismo en **menos de 1 minuto**: leo la tarjeta en Telegram, pulso un bot
 | Tiempo de respuesta | horas o días | segundos (o cuando pulso el botón) |
 | Coste de IA por lead | 0 | céntimos (Claude Haiku + embeddings) |
 
+**Coste de implementación:** unas 25 horas de diseño, construcción y pruebas, más n8n Cloud y los céntimos de IA por lead. **Con 30 leads al mes se recupera en unos 3 meses** (25 h ÷ 9 h ahorradas al mes).
+
 **Ahorro: unas 9 horas al mes con 30 leads.** El coste variable es de céntimos por lead. La suscripción de n8n Cloud se paga con muy pocas horas ahorradas. Y además está el valor que no sale en la tabla: **responder rápido convierte más**, y ningún cliente se pierde en la bandeja de entrada.
 
 ### Dónde deja de tener sentido automatizar
@@ -169,6 +171,14 @@ En paralelo, **cada lead se apunta en Google Sheets**, sea cual sea su categorí
 **Nivel 1: la IA responde algo raro → salida Fallback del Switch.** Si el tipo que devuelve la IA no coincide con ninguna regla, el lead no se pierde: sale por la salida de seguridad y me avisa por Telegram.
 
 **Nivel 2: un nodo falla → Error Trigger.** Si algo se rompe (se acaba el saldo de la API, caduca una credencial, Supabase no responde), el Error Trigger manda una **alarma por Telegram** con el nodo que falló. Está configurado como *Error workflow* del propio workflow, y solo se activa en producción.
+
+**Casos concretos que pide la consigna:**
+| Fallo | Cómo se gestiona |
+|---|---|
+| **Timeout o error del Vector Store** | El prompt obliga a seguir sin la base, marcar `consulto_base: false` y poner confianza **baja**, así que el lead va a **Dudoso** y decide una persona. Si el nodo falla del todo, salta el Error Trigger. |
+| **Respuesta nula o inválida del LLM** | El **Structured Output Parser** rechaza lo que no cumple el formato (error → Error Trigger), y un `tipo` vacío o desconocido sale por el **Fallback** del Switch. |
+| **API caída** (Anthropic, OpenAI, Telegram, SMTP) | Error Trigger → alarma por Telegram con el nodo que falló. |
+| **Dato ambiguo** (no se sabe si es cliente o vendedor) | Límite explícito en el prompt: confianza **baja** → Dudoso, sin botones ni envío. |
 
 **Reintentos automáticos.** Los nodos de Telegram que esperan mi respuesta tienen **Retry On Fail** (3 intentos): un corte de red puntual (*"connection closed unexpectedly"*, que pasó en las pruebas) ya no rompe el flujo.
 
